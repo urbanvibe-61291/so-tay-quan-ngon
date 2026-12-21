@@ -127,8 +127,18 @@
     return [...new Set(places.map((p) => p[field]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
   }
 
+  function typeIcon(t) {
+    const n = norm(t);
+    const icons = [['ga ran', '🍗'], ['pho', '🍜'], ['bun', '🍜'], ['mi', '🍜'], ['ca phe', '☕'], ['tra', '🧋'], ['lau', '🍲'], ['oc', '🐚'], ['hai san', '🦐'], ['nuong', '🥩'], ['pizza', '🍕'], ['banh', '🥖'], ['com', '🍚'], ['kem', '🍦'], ['chay', '🥗']];
+    return (icons.find(([k]) => n.includes(k)) || [, '🍽️'])[1];
+  }
+
   function fillOptions() {
-    for (const [field, sel, dl, label] of [['type', '#f-type', '#types', 'Mọi loại món'], ['area', '#f-area', '#areas', 'Mọi khu vực']]) {
+    const types = uniq('type');
+    $('#type-chips').innerHTML = ['', ...types].map((t) =>
+      `<button class="chip${t === state.type ? ' active' : ''}" data-type="${esc(t)}">${t ? `${typeIcon(t)} ${esc(t)}` : '🍴 Mọi món'}</button>`).join('');
+    $('#types').innerHTML = types.map((v) => `<option value="${esc(v)}">`).join('');
+    for (const [field, sel, dl, label] of [['area', '#f-area', '#areas', 'Mọi khu vực']]) {
       const vals = uniq(field);
       const el = $(sel);
       el.innerHTML = `<option value="">${label}</option>` + vals.map((v) => `<option${v === state[field] ? ' selected' : ''}>${esc(v)}</option>`).join('');
@@ -312,7 +322,10 @@
   }));
 
   $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
-  $('#f-type').addEventListener('change', (e) => { state.type = e.target.value; render(); });
+  $('#type-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-type]');
+    if (b) { state.type = b.dataset.type; render(); }
+  });
   $('#f-area').addEventListener('change', (e) => { state.area = e.target.value; render(); });
   $('#f-sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 
