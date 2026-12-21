@@ -4,7 +4,12 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  let places = load();
+  const HIDDEN_KEY = 'so-tay-quan-ngon.hidden.v1';
+  let mine = load();          // quán thêm/sửa trên máy này
+  let shared = [];            // quán trong file data/quan.json của kho
+  let hidden = loadHidden();  // id quán chung mà máy này đã xoá
+  let places = [];            // danh sách hiển thị = chung + riêng
+  rebuild();
   let state = { status: 'all', q: '', type: '', area: '', sort: 'new', view: 'list' };
   let editingId = null;
   let formPhotos = [];
@@ -15,9 +20,35 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
   }
+  function loadHidden() {
+    try { return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)) || []); } catch { return new Set(); }
+  }
+  // Gộp quán chung với quán trên máy; bản trên máy (đã sửa) thắng bản chung cùng id
+  function rebuild() {
+    const byId = new Map();
+    for (const p of shared) if (!hidden.has(p.id)) byId.set(p.id, { ...p, shared: true });
+    for (const p of mine) byId.set(p.id, { ...byId.get(p.id), ...p });
+    places = [...byId.values()];
+  }
+  async function loadShared() {
+    try {
+      const res = await fetch('data/quan.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : data.places;
+      shared = (list || []).filter((p) => p && p.id && p.name).map((p, i) => ({
+        status: 'loved', photos: [], createdAt: Date.parse(p.addedAt || '') || i, ...p,
+        lat: p.lat ?? null, lng: p.lng ?? null,
+      }));
+      rebuild();
+      render();
+    } catch { /* mở bằng file:// hoặc mất mạng: chỉ dùng dữ liệu trên máy */ }
+  }
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(places));
+      localStorage.setItem(KEY, JSON.stringify(mine));
+      localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden]));
+      rebuild();
       return true;
     } catch (e) {
       toast('Bộ nhớ trình duyệt đầy. Sếp bớt ảnh hoặc xuất file sao lưu nhé.');
@@ -324,14 +355,16 @@
     e.preventDefault();
     const data = readForm();
     if (!data.name) return;
-    const before = JSON.stringify(places);
+    const before = JSON.stringify(mine);
     if (editingId) {
-      const i = places.findIndex((p) => p.id === editingId);
-      places[i] = { ...places[i], ...data, updatedAt: Date.now() };
+      const i = mine.findIndex((p) => p.id === editingId);
+      const base = places.find((p) => p.id === editingId);
+      const { shared: _s, ...rest } = { ...base, ...data, updatedAt: Date.now() };
+      if (i >= 0) mine[i] = rest; else mine.push(rest);
     } else {
-      places.push({ id: uid(), createdAt: Date.now(), ...data });
+      mine.push({ id: uid(), createdAt: Date.now(), ...data });
     }
-    if (!save()) { places = JSON.parse(before); return; }
+    if (!save()) { mine = JSON.parse(before); rebuild(); return; }
     $('#dlg-form').close();
     toast(editingId ? 'Đã cập nhật.' : 'Đã lưu quán mới.');
     render();
@@ -341,7 +374,8 @@
     if (!editingId) return;
     const p = places.find((x) => x.id === editingId);
     if (!confirm(`Xoá "${p.name}"?`)) return;
-    places = places.filter((x) => x.id !== editingId);
+    mine = mine.filter((x) => x.id !== editingId);
+    if (shared.some((x) => x.id === editingId)) hidden.add(editingId);
     save();
     $('#dlg-form').close();
     toast('Đã xoá.');
@@ -385,7 +419,7 @@
       if (!Array.isArray(incoming)) throw new Error();
       const ids = new Set(places.map((p) => p.id));
       const added = incoming.filter((p) => p && p.name && !ids.has(p.id)).map((p) => ({ id: p.id || uid(), createdAt: p.createdAt || Date.now(), ...p }));
-      places.push(...added);
+      mine.push(...added);
       save();
       render();
       toast(`Đã nhập ${added.length} quán.`);
@@ -397,4 +431,5 @@
   });
 
   render();
+  loadShared();
 })();

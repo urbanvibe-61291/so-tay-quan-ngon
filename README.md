@@ -22,3 +22,31 @@ python3 -m http.server 8000
 ```
 
 rồi vào http://localhost:8000. Có thể đưa lên GitHub Pages để dùng trên điện thoại.
+
+## Danh sách quán chung (`data/quan.json`)
+App tự đọc file `data/quan.json` mỗi lần mở, nên quán thêm vào file này sẽ hiện trên mọi máy. Quán thêm trực tiếp trên app vẫn lưu riêng trên máy đó. Nếu sửa một quán chung trên app, bản sửa chỉ áp dụng cho máy đó.
+
+Mỗi quán là một mục như sau (chỉ `id` và `name` là bắt buộc):
+
+```json
+{
+  "id": "pho-thin-lo-duc",
+  "name": "Phở Thìn Lò Đúc",
+  "status": "loved",
+  "type": "Phở",
+  "area": "Hai Bà Trưng",
+  "address": "13 Lò Đúc",
+  "maps": "https://maps.app.goo.gl/...",
+  "lat": 21.0170,
+  "lng": 105.8540,
+  "rating": 5,
+  "dishes": "Phở tái lăn",
+  "price": "70k/bát",
+  "hours": "6h–21h",
+  "note": "Đông vào buổi sáng",
+  "photos": [],
+  "addedAt": "2026-12-21"
+}
+```
+
+`status`: `loved` (đã ăn, ngon) hoặc `wish` (muốn thử). Ảnh có thể để trong thư mục `photos/` và ghi đường dẫn, ví dụ `"photos/pho-thin.jpg"`.
