@@ -205,7 +205,7 @@
   // ---------- Form ----------
   function setStars(n) {
     $('#form').rating.value = n;
-    $$('#stars button').forEach((b, i) => b.classList.toggle('on', i < n));
+    $$('#stars button').forEach((b, i) => b.classList.toggle('on', i < Math.floor(n)));
   }
 
   function renderPhotoPreview() {
