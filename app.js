@@ -59,7 +59,12 @@
   // ---------- Tiện ích ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+  // Hỗ trợ điểm lẻ như 4.5: hiện 4 sao đặc, 1 sao rỗng và số điểm
+  const stars = (n) => {
+    const full = Math.floor(n);
+    const s = '★'.repeat(full) + '☆'.repeat(5 - full);
+    return n % 1 ? `${s} ${String(n).replace('.', ',')}` : s;
+  };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 
@@ -129,7 +134,7 @@
 
   function typeIcon(t) {
     const n = norm(t);
-    const icons = [['ga ran', '🍗'], ['pho', '🍜'], ['bun', '🍜'], ['mi', '🍜'], ['ca phe', '☕'], ['tra', '🧋'], ['lau', '🍲'], ['oc', '🐚'], ['hai san', '🦐'], ['nuong', '🥩'], ['pizza', '🍕'], ['banh', '🥖'], ['com', '🍚'], ['kem', '🍦'], ['chay', '🥗']];
+    const icons = [['fine dining', '🍷'], ['steak', '🥩'], ['ga ran', '🍗'], ['pho', '🍜'], ['bun', '🍜'], ['mi', '🍜'], ['ca phe', '☕'], ['tra', '🧋'], ['lau', '🍲'], ['oc', '🐚'], ['hai san', '🦐'], ['nuong', '🥩'], ['pizza', '🍕'], ['banh', '🥖'], ['com', '🍚'], ['kem', '🍦'], ['chay', '🥗']];
     return (icons.find(([k]) => n.includes(k)) || [, '🍽️'])[1];
   }
 

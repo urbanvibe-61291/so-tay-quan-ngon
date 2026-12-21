@@ -81,5 +81,21 @@
       }
     ],
     "addedAt": "2026-12-21"
+  },
+  {
+    "id": "lit-restobar-158-le-duan",
+    "name": "LIT Restobar",
+    "status": "loved",
+    "type": "Fine dining",
+    "area": "Lê Duẩn",
+    "address": "158 Lê Duẩn, Hà Nội",
+    "rating": 4.5,
+    "dishes": "Beef steak",
+    "note": "Không gian riêng tư.",
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Beef_steak_of_set_of_dinner.jpg/960px-Beef_steak_of_set_of_dinner.jpg"
+    ],
+    "photoCredit": "beef steak (không phải ảnh của quán), Geoffreyrabbit, CC BY-SA 4.0, Wikimedia Commons",
+    "addedAt": "2026-12-21"
   }
 ]
