@@ -1,0 +1,9 @@
+{
+  "name": "Sổ tay quán ngon",
+  "short_name": "Quán ngon",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff8f2",
+  "theme_color": "#e8590c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

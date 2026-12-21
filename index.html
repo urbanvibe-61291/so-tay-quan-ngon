@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8590c" />
+  <title>Sổ tay quán ngon</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🍜 Sổ tay quán ngon</h1>
+    <div class="top-actions">
+      <button id="btn-random" class="ghost" title="Hôm nay ăn gì?">🎲 Ăn gì?</button>
+      <button id="btn-menu" class="ghost" title="Sao lưu">⋯</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="list">📋 Danh sách</button>
+    <button class="tab" data-view="map">🗺️ Bản đồ</button>
+  </nav>
+
+  <section class="filters">
+    <input id="q" type="search" placeholder="Tìm tên quán, món, ghi chú…" />
+    <div class="chips" id="status-chips">
+      <button class="chip active" data-status="all">Tất cả</button>
+      <button class="chip" data-status="loved">😋 Đã ăn, ngon</button>
+      <button class="chip" data-status="wish">🔖 Muốn thử</button>
+    </div>
+    <div class="row">
+      <select id="f-type"><option value="">Mọi loại món</option></select>
+      <select id="f-area"><option value="">Mọi khu vực</option></select>
+      <select id="f-sort">
+        <option value="new">Mới thêm</option>
+        <option value="rating">Điểm cao</option>
+        <option value="name">Tên A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <main>
+    <div id="view-list">
+      <p id="count" class="muted"></p>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty hidden">
+        <div class="big">🥢</div>
+        <p>Chưa có quán nào. Bấm nút <b>+</b> để thêm quán đầu tiên nhé sếp.</p>
+      </div>
+    </div>
+    <div id="view-map" class="hidden">
+      <div id="map"></div>
+      <p class="muted small">Chỉ quán có toạ độ mới hiện trên bản đồ. Dán link Google Maps có toạ độ hoặc bấm "Lấy vị trí hiện tại" khi đang ở quán.</p>
+    </div>
+  </main>
+
+  <button id="btn-add" class="fab" title="Thêm quán">+</button>
+
+  <!-- Form thêm / sửa -->
+  <dialog id="dlg-form">
+    <form id="form" method="dialog">
+      <h2 id="form-title">Thêm quán</h2>
+      <label>Tên quán *<input name="name" required placeholder="VD: Phở Thìn Lò Đúc" /></label>
+      <div class="seg" id="seg-status">
+        <label><input type="radio" name="status" value="loved" checked /> 😋 Đã ăn, ngon</label>
+        <label><input type="radio" name="status" value="wish" /> 🔖 Muốn thử</label>
+      </div>
+      <div class="row">
+        <label>Loại món<input name="type" list="types" placeholder="Phở, cà phê, lẩu…" /></label>
+        <label>Khu vực<input name="area" list="areas" placeholder="Quận 1, Hoàn Kiếm…" /></label>
+      </div>
+      <datalist id="types"></datalist>
+      <datalist id="areas"></datalist>
+      <label>Địa chỉ<input name="address" placeholder="Số nhà, đường…" /></label>
+      <label>Link Google Maps<input name="maps" type="url" placeholder="https://maps.app.goo.gl/…" /></label>
+      <div class="row coords">
+        <label>Vĩ độ<input name="lat" inputmode="decimal" placeholder="10.77" /></label>
+        <label>Kinh độ<input name="lng" inputmode="decimal" placeholder="106.70" /></label>
+        <button type="button" id="btn-geo" class="ghost">📍 Lấy vị trí hiện tại</button>
+      </div>
+      <label>Chấm điểm</label>
+      <div class="stars" id="stars"></div>
+      <input type="hidden" name="rating" value="0" />
+      <label>Món nên gọi<input name="dishes" placeholder="Phở tái lăn, quẩy…" /></label>
+      <div class="row">
+        <label>Giá khoảng<input name="price" placeholder="50–80k/người" /></label>
+        <label>Giờ mở cửa<input name="hours" placeholder="6h–22h" /></label>
+      </div>
+      <label>Ghi chú<textarea name="note" rows="3" placeholder="Đi tối đông, gửi xe bên kia đường…"></textarea></label>
+      <label>Ảnh<input id="photo-input" type="file" accept="image/*" multiple /></label>
+      <div id="photo-preview" class="photos"></div>
+      <div class="form-actions">
+        <button type="button" id="btn-delete" class="danger hidden">Xoá</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-cancel" class="ghost">Huỷ</button>
+        <button type="submit" class="primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Chi tiết quán -->
+  <dialog id="dlg-detail"><div id="detail"></div></dialog>
+
+  <!-- Sao lưu -->
+  <dialog id="dlg-menu">
+    <h2>Sao lưu dữ liệu</h2>
+    <p class="muted small">Dữ liệu lưu ngay trong trình duyệt của máy này. Sếp nên xuất file sao lưu định kỳ, hoặc để chuyển sang máy khác.</p>
+    <div class="menu-actions">
+      <button id="btn-export" class="primary">⬇️ Xuất file sao lưu</button>
+      <label class="button ghost">⬆️ Nhập từ file<input id="import-file" type="file" accept="application/json" hidden /></label>
+      <button id="btn-close-menu" class="ghost">Đóng</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
