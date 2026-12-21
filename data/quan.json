@@ -12,5 +12,174 @@
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Pho_ga_%28noodle_soup_with_chicken%29%2C_Hanoi_%286945821707%29.jpg/960px-Pho_ga_%28noodle_soup_with_chicken%29%2C_Hanoi_%286945821707%29.jpg"
     ],
     "photoCredit": "phở gà Hà Nội (không phải ảnh của quán), David McKelvey, CC BY 2.0, Wikimedia Commons"
+  },
+  {
+    "id": "bonchon",
+    "name": "Gà rán Bonchon",
+    "status": "wish",
+    "type": "Gà rán Hàn Quốc",
+    "area": "Nhiều cơ sở",
+    "address": "Chuỗi 30 cơ sở, Hà Nội có 10 cơ sở (xem danh sách bên dưới)",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Bonchon",
+    "price": "Combo gà từ 139k, gà không xương từ 79k (giá trên web, 12/2026)",
+    "hours": "",
+    "note": "Danh sách cơ sở lấy từ trang Liên hệ của Bonchon Việt Nam (bonchon.com.vn/lien-he) ngày 21/12/2026. Hotline 1900 8947.",
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Bonchon_Wings%2C_Japanese_Rice%2C_Ebiko_Kimchi_Yaki_Udon%2C_and_Garlic_Mayo_Sauce.jpg/960px-Bonchon_Wings%2C_Japanese_Rice%2C_Ebiko_Kimchi_Yaki_Udon%2C_and_Garlic_Mayo_Sauce.jpg"
+    ],
+    "photoCredit": "cánh gà Bonchon (không phải ảnh tại cơ sở Việt Nam), Amaeka Lyrae Loremas Cabaccang, CC BY-SA 4.0, Wikimedia Commons",
+    "branches": [
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Lý Thường Kiệt",
+        "address": "39 Lý Thường Kiệt, Phường Cửa Nam, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Ngọc Lâm",
+        "address": "60 Nguyễn Thế Rục, Phường Bồ Đề, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Giảng Võ",
+        "address": "107 K1 Giảng Võ, Phường Ô Chợ Dừa, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Phạm Ngọc Thạch",
+        "address": "42 Phạm Ngọc Thạch, Phường Phương Liên, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Tô Hiệu",
+        "address": "251 Tô Hiệu, Phường Nghĩa Đô, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Lạc Long Quân",
+        "address": "292E Lạc Long Quân, Phường Tây Hồ, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Lê Đại Hành",
+        "address": "25 Lê Đại Hành, Hai Bà Trưng, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Lưu Quang Vũ",
+        "address": "36 Lưu Quang Vũ, Phường Yên Hoà, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Times City",
+        "address": "T10-SO-06 Khu đô thị Times City, 458 Minh Khai, Phường Vĩnh Tuy, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "Bonchon Ocean Park 1",
+        "address": "Căn hộ SH2ASP2B12, Vinhomes Ocean Park, Xã Gia Lâm, Hà Nội"
+      },
+      {
+        "city": "Hưng Yên",
+        "name": "Bonchon MRA Ecopark",
+        "address": "Số 182 MRA Ecopark, Phụng Công, Văn Giang, Hưng Yên"
+      },
+      {
+        "city": "Hải Phòng",
+        "name": "Bonchon Trần Quang Khải",
+        "address": "12 Trần Quang Khải, Phường Hồng Bàng, Hải Phòng"
+      },
+      {
+        "city": "Thanh Hoá",
+        "name": "Bonchon Thanh Hoá",
+        "address": "27 Nguyễn Trinh Cơ, Phường Hạc Thành, Thanh Hoá"
+      },
+      {
+        "city": "Nghệ An",
+        "name": "Bonchon Eco Central Park",
+        "address": "89A Hùng Vương, KĐT Eco Central Park, Vinh, Nghệ An"
+      },
+      {
+        "city": "Quảng Bình",
+        "name": "Bonchon Đồng Hới",
+        "address": "PG 10 Khu căn hộ Vincom, Lê Trực, Đồng Hới"
+      },
+      {
+        "city": "Đà Nẵng",
+        "name": "Bonchon Đà Nẵng",
+        "address": "12 Lê Hồng Phong, Phường Phước Ninh, Đà Nẵng"
+      },
+      {
+        "city": "Đắk Lắk",
+        "name": "Bonchon Buôn Ma Thuột",
+        "address": "71 Trần Nhật Duật, Buôn Ma Thuột, Đắk Lắk"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Ngô Đức Kế",
+        "address": "56 Ngô Đức Kế, Phường Sài Gòn, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Vạn Hạnh Mall",
+        "address": "Tầng 5 Vạn Hạnh Mall, 11 Sư Vạn Hạnh, Phường Hòa Hưng, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Phan Xích Long",
+        "address": "175 Phan Xích Long, Phường Cầu Kiệu, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Nguyễn Gia Trí",
+        "address": "152 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Nguyễn Văn Cừ",
+        "address": "219 Nguyễn Văn Cừ, Phường Chợ Quán, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Parc Mall",
+        "address": "Tầng 4 TTTM Parc Mall, 547-549 Tạ Quang Bửu, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Aeon Mall Tân Phú",
+        "address": "Tầng 2 Food Terrace, AEON Mall Tân Phú Celadon, 30 Tân Thắng, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Saigon South",
+        "address": "B0.04 Saigon South Residences, Nguyễn Hữu Thọ, Nhà Bè, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Lê Văn Việt",
+        "address": "195 Lê Văn Việt, Phường Tăng Nhơn Phú, TP. HCM"
+      },
+      {
+        "city": "TP. Hồ Chí Minh",
+        "name": "Bonchon Bàu Cát",
+        "address": "179 Bàu Cát, Phường Tân Bình, TP. HCM"
+      },
+      {
+        "city": "Đồng Nai",
+        "name": "Bonchon Võ Thị Sáu",
+        "address": "181 Võ Thị Sáu, Trấn Biên, Đồng Nai"
+      },
+      {
+        "city": "Phú Quốc",
+        "name": "Bonchon Meyhomes",
+        "address": "COA Meyhomes Capital, 30 Đại lộ Trung tâm, An Thới, Phú Quốc"
+      },
+      {
+        "city": "Phú Quốc",
+        "name": "Bonchon Trần Hưng Đạo",
+        "address": "116 Trần Hưng Đạo, KP 7 Dương Đông, Phú Quốc"
+      }
+    ],
+    "addedAt": "2026-12-21"
   }
 ]

@@ -150,3 +150,9 @@ form label input, form label textarea { font-weight: 400; }
 
 .random-pick { text-align: center; }
 .random-pick .big { font-size: 3rem; }
+
+.branches { margin: 8px 0; }
+.branches summary { cursor: pointer; }
+.branches h4 { margin: 10px 0 4px; font-size: 0.9rem; color: var(--accent); }
+.branches ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.branches a { color: var(--text); font-weight: 600; }

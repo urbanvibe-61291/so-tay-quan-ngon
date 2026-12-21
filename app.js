@@ -37,7 +37,7 @@
       const data = await res.json();
       const list = Array.isArray(data) ? data : data.places;
       shared = (list || []).filter((p) => p && p.id && p.name).map((p, i) => ({
-        status: 'loved', photos: [], createdAt: Date.parse(p.addedAt || '') || i, ...p,
+        status: 'loved', photos: [], createdAt: (Date.parse(p.addedAt || '') || 0) + i, ...p,
         lat: p.lat ?? null, lng: p.lng ?? null,
       }));
       rebuild();
@@ -115,7 +115,7 @@
       (state.status === 'all' || p.status === state.status) &&
       (!state.type || p.type === state.type) &&
       (!state.area || p.area === state.area) &&
-      (!q || norm([p.name, p.type, p.area, p.address, p.dishes, p.note].join(' ')).includes(q))
+      (!q || norm([p.name, p.type, p.area, p.address, p.dishes, p.note, ...(p.branches || []).map((b) => `${b.name} ${b.address} ${b.city}`)].join(' ')).includes(q))
     );
     if (state.sort === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
     else if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
@@ -147,7 +147,7 @@
         <div>${badge}</div>
         <h3>${esc(p.name)}</h3>
         ${p.rating ? `<div class="star-line">${stars(p.rating)}</div>` : ''}
-        <div class="meta">${esc([p.type, p.area, p.price].filter(Boolean).join(' · '))}</div>
+        <div class="meta">${esc([p.type, p.area, p.price, p.branches?.length ? `${p.branches.length} cơ sở` : ''].filter(Boolean).join(' · '))}</div>
         ${p.dishes ? `<div class="meta">👉 ${esc(p.dishes)}</div>` : ''}
       </div>
     </article>`;
@@ -256,6 +256,7 @@
       ${p.photoCredit ? `<p class="muted small">Ảnh minh hoạ: ${esc(p.photoCredit)}</p>` : ''}
       <h2>${esc(p.name)}</h2>
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${branchesHtml(p)}
       <div class="detail-actions">
         <a class="button primary" href="${esc(mapsLink(p))}" target="_blank" rel="noopener">🧭 Chỉ đường</a>
         ${p.status === 'wish' ? '<button class="ghost" data-act="tried">✅ Đã thử, ngon!</button>' : ''}
@@ -265,6 +266,23 @@
       </div>`;
     $('#detail').dataset.id = id;
     $('#dlg-detail').showModal();
+  }
+
+  // Danh sách cơ sở của chuỗi quán, nhóm theo thành phố
+  function branchesHtml(p) {
+    if (!p.branches?.length) return '';
+    const groups = new Map();
+    for (const b of p.branches) {
+      const c = b.city || 'Khác';
+      if (!groups.has(c)) groups.set(c, []);
+      groups.get(c).push(b);
+    }
+    return `<details class="branches" open><summary><b>Các cơ sở (${p.branches.length})</b></summary>
+      ${[...groups].map(([city, list]) => `<h4>${esc(city)} (${list.length})</h4><ul>${list.map((b) => {
+        const q = encodeURIComponent(`${p.name} ${b.address}`);
+        return `<li><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(b.name || b.address)}</a><br><span class="muted small">${esc(b.address)}</span></li>`;
+      }).join('')}</ul>`).join('')}
+    </details>`;
   }
 
   // ---------- Hôm nay ăn gì ----------
