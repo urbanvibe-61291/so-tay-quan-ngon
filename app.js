@@ -135,7 +135,7 @@
 
   function fillOptions() {
     const types = uniq('type');
-    $('#type-chips').innerHTML = ['', ...types].map((t) =>
+    if ($('#type-chips')) $('#type-chips').innerHTML = ['', ...types].map((t) =>
       `<button class="chip${t === state.type ? ' active' : ''}" data-type="${esc(t)}">${t ? `${typeIcon(t)} ${esc(t)}` : '🍴 Mọi món'}</button>`).join('');
     $('#types').innerHTML = types.map((v) => `<option value="${esc(v)}">`).join('');
     for (const [field, sel, dl, label] of [['area', '#f-area', '#areas', 'Mọi khu vực']]) {
@@ -322,7 +322,7 @@
   }));
 
   $('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
-  $('#type-chips').addEventListener('click', (e) => {
+  $('#type-chips')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-type]');
     if (b) { state.type = b.dataset.type; render(); }
   });
