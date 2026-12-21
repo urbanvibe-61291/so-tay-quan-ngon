@@ -51,7 +51,7 @@ Mỗi quán là một mục như sau (chỉ `id` và `name` là bắt buộc):
 
 `status`: `loved` (đã ăn, ngon) hoặc `wish` (muốn thử). Ảnh có thể để trong thư mục `photos/` và ghi đường dẫn, ví dụ `"photos/pho-thin.jpg"`.
 
-`photoCredit`: ghi nguồn ảnh (bắt buộc khi dùng ảnh có giấy phép CC từ nơi khác).
+`photoCredit`: ghi nguồn ảnh. Ảnh bìa dẫn link gốc từ trang Google Maps của quán, không chép file vào kho.
 
 ## Khi sửa code
 Mỗi lần sửa `app.js` hoặc `style.css`, đổi số `?v=` trong `index.html` để trình duyệt không dùng bản cũ lẫn với bản mới.
