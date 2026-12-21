@@ -6,6 +6,11 @@
     "type": "Phở",
     "area": "Giảng Võ",
     "address": "119 Giảng Võ, Hà Nội",
-    "addedAt": "2026-12-21"
+    "addedAt": "2026-12-21",
+    "rating": 4,
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Pho_ga_%28noodle_soup_with_chicken%29%2C_Hanoi_%286945821707%29.jpg/960px-Pho_ga_%28noodle_soup_with_chicken%29%2C_Hanoi_%286945821707%29.jpg"
+    ],
+    "photoCredit": "phở gà Hà Nội (không phải ảnh của quán), David McKelvey, CC BY 2.0, Wikimedia Commons"
   }
 ]

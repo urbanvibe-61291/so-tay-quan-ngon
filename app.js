@@ -253,6 +253,7 @@
     ].filter(([, v]) => v);
     $('#detail').innerHTML = `
       ${p.photos?.length ? `<div class="gallery">${p.photos.map((s) => `<img src="${s}" alt="" />`).join('')}</div>` : ''}
+      ${p.photoCredit ? `<p class="muted small">Ảnh minh hoạ: ${esc(p.photoCredit)}</p>` : ''}
       <h2>${esc(p.name)}</h2>
       <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       <div class="detail-actions">
