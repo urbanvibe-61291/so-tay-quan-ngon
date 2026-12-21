@@ -292,5 +292,116 @@
     ],
     "photoCredit": "lườn vịt nướng, món gần giống (không phải ảnh của quán), Phương Huy, CC BY-SA 4.0, Wikimedia Commons",
     "addedAt": "2026-12-21"
+  },
+  {
+    "id": "dabang-chicken-dinh-thon",
+    "name": "DaBang Chicken",
+    "status": "loved",
+    "type": "Gà rán",
+    "area": "Đình Thôn",
+    "address": "32 ngõ 39 Đình Thôn, Từ Liêm, Hà Nội",
+    "lat": 21.0197152,
+    "lng": 105.7785629,
+    "rating": 5,
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Yangnyeom_Chicken_Korean_fried_chicken.jpg/960px-Yangnyeom_Chicken_Korean_fried_chicken.jpg"
+    ],
+    "photoCredit": "gà rán sốt Hàn Quốc (không phải ảnh của quán), Startandstar, CC0, Wikimedia Commons",
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "nuong-cuc-phuong-hang-dau",
+    "name": "Nướng Cúc Phương",
+    "status": "loved",
+    "type": "Đồ nướng",
+    "area": "Hàng Đậu",
+    "address": "45 Hàng Đậu, Hà Nội",
+    "lat": 21.040117,
+    "lng": 105.8483833,
+    "rating": 4.5,
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/B%C3%B2_n%C6%B0%E1%BB%9Bng_%C4%91%C3%A1_ng29th8n2022_%28n%C6%B0%E1%BB%9Bng_tr%C3%AAn_%C4%91%C3%A1%29_%282%29.jpg/960px-B%C3%B2_n%C6%B0%E1%BB%9Bng_%C4%91%C3%A1_ng29th8n2022_%28n%C6%B0%E1%BB%9Bng_tr%C3%AAn_%C4%91%C3%A1%29_%282%29.jpg"
+    ],
+    "photoCredit": "bò nướng (không phải ảnh của quán), Phương Huy, CC BY-SA 4.0, Wikimedia Commons",
+    "addedAt": "2026-12-21",
+    "note": "Ngon, rẻ. Bò nướng."
+  },
+  {
+    "id": "nuong-taebaeksan-pham-hung",
+    "name": "Nướng Taebaeksan",
+    "status": "loved",
+    "type": "Đồ nướng",
+    "area": "Phạm Hùng",
+    "address": "Tầng 1 toà CT5, số 6 Trần Văn Lai, KĐT Mỹ Đình Sông Đà (gần Phạm Hùng), Hà Nội",
+    "lat": 21.018757,
+    "lng": 105.7808969,
+    "rating": 4.5,
+    "photos": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/7a/Samgyeopsal_dinner_1.jpg"
+    ],
+    "photoCredit": "thịt nướng Hàn Quốc (không phải ảnh của quán), 에그란, CC BY 4.0, Wikimedia Commons",
+    "addedAt": "2026-12-21",
+    "note": "Nướng kiểu Hàn Quốc. Địa chỉ theo Google Maps (Nhà hàng Taebaeksan)."
+  },
+  {
+    "id": "pho-khoi-hoi-hang-vai",
+    "name": "Phở Khôi Hói",
+    "status": "loved",
+    "type": "Phở",
+    "area": "Hàng Vải",
+    "address": "50 Hàng Vải, Hà Nội",
+    "lat": 21.0357335,
+    "lng": 105.8461831,
+    "rating": 5,
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg/960px-Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg"
+    ],
+    "photoCredit": "phở bò Hà Nội (không phải ảnh của quán), Codename5281, CC BY-SA 3.0, Wikimedia Commons",
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": "how-cafe",
+    "name": "HOW café",
+    "status": "loved",
+    "type": "Cafe",
+    "area": "Hà Nội",
+    "address": "5 cơ sở ở Hà Nội (xem danh sách bên dưới)",
+    "lat": null,
+    "lng": null,
+    "rating": 5,
+    "photos": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/C%C3%A0_ph%C3%AA%2C_%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7%2C_H%C3%A0_N%E1%BB%99i_001.JPG/960px-C%C3%A0_ph%C3%AA%2C_%C4%90i%E1%BB%87n_Bi%C3%AAn_Ph%E1%BB%A7%2C_H%C3%A0_N%E1%BB%99i_001.JPG"
+    ],
+    "photoCredit": "cà phê Hà Nội (không phải ảnh của quán), Phan Minh Tuấn, CC BY-SA 4.0, Wikimedia Commons",
+    "addedAt": "2026-12-21",
+    "maps": "https://www.google.com/maps/search/?api=1&query=HOW+caf%C3%A9+H%C3%A0+N%E1%BB%99i",
+    "note": "Danh sách cơ sở Hà Nội lấy từ Google Maps ngày 21/12/2026, có thể chưa đủ.",
+    "branches": [
+      {
+        "city": "Hà Nội",
+        "name": "HOW café Trấn Vũ",
+        "address": "106 Trấn Vũ, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "HOW café Láng Hạ",
+        "address": "7A ngõ 57 Láng Hạ, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "HOW café Võng Thị",
+        "address": "22 ngõ 45A Võng Thị, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "HOW café Nguyễn Thị Thập",
+        "address": "B3 Nguyễn Thị Thập, Hà Nội"
+      },
+      {
+        "city": "Hà Nội",
+        "name": "HOW café Nguyễn Văn Lộc",
+        "address": "14 ngõ 23 Nguyễn Văn Lộc, Hà Nội"
+      }
+    ]
   }
 ]

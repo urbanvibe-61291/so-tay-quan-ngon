@@ -134,7 +134,7 @@
 
   function typeIcon(t) {
     const n = norm(t);
-    const icons = [['fine dining', '🍷'], ['steak', '🥩'], ['an vat', '🍢'], ['banh ngot', '🧁'], ['ngan', '🦆'], ['bun dau', '🍱'], ['ga ran', '🍗'], ['pho', '🍜'], ['bun', '🍜'], ['mi', '🍜'], ['ca phe', '☕'], ['tra', '🧋'], ['lau', '🍲'], ['oc', '🐚'], ['hai san', '🦐'], ['nuong', '🥩'], ['pizza', '🍕'], ['banh', '🥖'], ['com', '🍚'], ['kem', '🍦'], ['chay', '🥗']];
+    const icons = [['fine dining', '🍷'], ['steak', '🥩'], ['an vat', '🍢'], ['banh ngot', '🧁'], ['ngan', '🦆'], ['bun dau', '🍱'], ['ga ran', '🍗'], ['pho', '🍜'], ['bun', '🍜'], ['mi', '🍜'], ['ca phe', '☕'], ['cafe', '☕'], ['coffee', '☕'], ['tra', '🧋'], ['lau', '🍲'], ['oc', '🐚'], ['hai san', '🦐'], ['nuong', '🥩'], ['pizza', '🍕'], ['banh', '🥖'], ['com', '🍚'], ['kem', '🍦'], ['chay', '🥗']];
     if (/^my\b/.test(n)) return '🍜';
     return (icons.find(([k]) => n.includes(k)) || [, '🍽️'])[1];
   }
