@@ -18,8 +18,8 @@
     "name": "Gà rán Bonchon",
     "status": "wish",
     "type": "Gà rán",
-    "area": "Nhiều cơ sở",
-    "address": "Chuỗi 30 cơ sở, Hà Nội có 10 cơ sở (xem danh sách bên dưới)",
+    "area": "Hà Nội (10 cơ sở)",
+    "address": "10 cơ sở ở Hà Nội (xem danh sách bên dưới)",
     "maps": "https://www.google.com/maps/search/?api=1&query=Bonchon",
     "price": "79k–339k",
     "hours": "",
@@ -78,106 +78,6 @@
         "city": "Hà Nội",
         "name": "Bonchon Ocean Park 1",
         "address": "Căn hộ SH2ASP2B12, Vinhomes Ocean Park, Xã Gia Lâm, Hà Nội"
-      },
-      {
-        "city": "Hưng Yên",
-        "name": "Bonchon MRA Ecopark",
-        "address": "Số 182 MRA Ecopark, Phụng Công, Văn Giang, Hưng Yên"
-      },
-      {
-        "city": "Hải Phòng",
-        "name": "Bonchon Trần Quang Khải",
-        "address": "12 Trần Quang Khải, Phường Hồng Bàng, Hải Phòng"
-      },
-      {
-        "city": "Thanh Hoá",
-        "name": "Bonchon Thanh Hoá",
-        "address": "27 Nguyễn Trinh Cơ, Phường Hạc Thành, Thanh Hoá"
-      },
-      {
-        "city": "Nghệ An",
-        "name": "Bonchon Eco Central Park",
-        "address": "89A Hùng Vương, KĐT Eco Central Park, Vinh, Nghệ An"
-      },
-      {
-        "city": "Quảng Bình",
-        "name": "Bonchon Đồng Hới",
-        "address": "PG 10 Khu căn hộ Vincom, Lê Trực, Đồng Hới"
-      },
-      {
-        "city": "Đà Nẵng",
-        "name": "Bonchon Đà Nẵng",
-        "address": "12 Lê Hồng Phong, Phường Phước Ninh, Đà Nẵng"
-      },
-      {
-        "city": "Đắk Lắk",
-        "name": "Bonchon Buôn Ma Thuột",
-        "address": "71 Trần Nhật Duật, Buôn Ma Thuột, Đắk Lắk"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Ngô Đức Kế",
-        "address": "56 Ngô Đức Kế, Phường Sài Gòn, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Vạn Hạnh Mall",
-        "address": "Tầng 5 Vạn Hạnh Mall, 11 Sư Vạn Hạnh, Phường Hòa Hưng, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Phan Xích Long",
-        "address": "175 Phan Xích Long, Phường Cầu Kiệu, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Nguyễn Gia Trí",
-        "address": "152 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Nguyễn Văn Cừ",
-        "address": "219 Nguyễn Văn Cừ, Phường Chợ Quán, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Parc Mall",
-        "address": "Tầng 4 TTTM Parc Mall, 547-549 Tạ Quang Bửu, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Aeon Mall Tân Phú",
-        "address": "Tầng 2 Food Terrace, AEON Mall Tân Phú Celadon, 30 Tân Thắng, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Saigon South",
-        "address": "B0.04 Saigon South Residences, Nguyễn Hữu Thọ, Nhà Bè, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Lê Văn Việt",
-        "address": "195 Lê Văn Việt, Phường Tăng Nhơn Phú, TP. HCM"
-      },
-      {
-        "city": "TP. Hồ Chí Minh",
-        "name": "Bonchon Bàu Cát",
-        "address": "179 Bàu Cát, Phường Tân Bình, TP. HCM"
-      },
-      {
-        "city": "Đồng Nai",
-        "name": "Bonchon Võ Thị Sáu",
-        "address": "181 Võ Thị Sáu, Trấn Biên, Đồng Nai"
-      },
-      {
-        "city": "Phú Quốc",
-        "name": "Bonchon Meyhomes",
-        "address": "COA Meyhomes Capital, 30 Đại lộ Trung tâm, An Thới, Phú Quốc"
-      },
-      {
-        "city": "Phú Quốc",
-        "name": "Bonchon Trần Hưng Đạo",
-        "address": "116 Trần Hưng Đạo, KP 7 Dương Đông, Phú Quốc"
       }
     ],
     "addedAt": "2026-12-21"
