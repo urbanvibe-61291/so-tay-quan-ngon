@@ -403,5 +403,20 @@
         "address": "14 ngõ 23 Nguyễn Văn Lộc, Hà Nội"
       }
     ]
+  },
+  {
+    "id": "pho-chao-ga-bo-ngo-71-hoang-van-thai",
+    "name": "Phở, cháo gà bò ngõ 71 Hoàng Văn Thái",
+    "status": "loved",
+    "type": "Ăn đêm",
+    "area": "Hoàng Văn Thái",
+    "address": "Tạm: hình như số 1 ngõ 71 Hoàng Văn Thái, Hà Nội (chờ sếp gửi địa chỉ cụ thể)",
+    "lat": null,
+    "lng": null,
+    "rating": 0,
+    "dishes": "Phở, cháo gà bò",
+    "note": "Ngon, có chân gà.",
+    "photos": [],
+    "addedAt": "2026-12-24"
   }
 ]
